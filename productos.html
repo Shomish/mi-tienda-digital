@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos · Mi Negocio Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --primary:#6C3FC5; --primary-light:#8B5CF6;
+      --green:#10B981;   --yellow:#F59E0B; --red:#EF4444;
+      --bg:#F5F3FF;      --text:#1E1B4B;   --muted:#6B7280;
+      --border:#E5E7EB;  --radius:18px;
+      --shadow:0 4px 24px rgba(108,63,197,0.10);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px;}
+
+    /* ── NAV ── */
+    .navbar-custom{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:14px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(108,63,197,0.3);display:flex;justify-content:space-between;align-items:center;}
+    .navbar-brand-custom{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .brand-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .brand-text strong{color:white;font-size:16px;font-weight:700;display:block;}
+    .brand-text span{color:rgba(255,255,255,0.8);font-size:11px;}
+    .btn-nav{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:10px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-nav:hover{background:rgba(255,255,255,0.25);color:white;}
+    .btn-nav.active{background:rgba(255,255,255,0.3);font-weight:600;}
+
+    /* ── SYNC BADGE ── */
+    .sync-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;transition:all 0.3s;white-space:nowrap;}
+    .sync-badge.syncing{background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);}
+    .sync-badge.ok{background:rgba(16,185,129,0.25);color:#6EE7B7;}
+    .sync-badge.error{background:rgba(239,68,68,0.25);color:#FCA5A5;}
+    .spin{animation:spin 1s linear infinite;display:inline-block;}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    /* ── HERO ── */
+    .hero{position:relative;height:200px;overflow:hidden;}
+    .hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,158,11,0.5) 0%,rgba(30,27,75,0.88) 100%);}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:white;margin-bottom:8px;width:fit-content;backdrop-filter:blur(4px);}
+    .hero-title{font-size:24px;font-weight:800;color:white;}
+    .hero-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px;}
+
+    /* ── MAIN ── */
+    .main{padding:0 16px;margin-top:-24px;position:relative;z-index:10;}
+    .card-box{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+    .card-header-g{padding:16px 20px;color:white;}
+    .card-header-g h5{font-size:15px;font-weight:700;margin:0;}
+    .card-header-g p{font-size:12px;opacity:.85;margin:4px 0 0;}
+    .card-pad{padding:18px;}
+
+    /* ── FORM ── */
+    .form-lbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+    .inp{border:2px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;transition:all 0.2s;color:var(--text);}
+    .inp:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+    .inp-wrap{display:flex;}
+    .inp-pre{background:#F5F3FF;border:2px solid var(--border);border-right:none;border-radius:12px 0 0 12px;color:var(--primary);font-weight:700;font-size:14px;padding:0 14px;display:flex;align-items:center;flex-shrink:0;}
+    .inp-suf{border:2px solid var(--border);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;border-left:none;transition:all 0.2s;color:var(--text);}
+    .inp-suf:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+
+    /* ── EMOJIS ── */
+    .emoji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+    .emoji-chip{width:38px;height:38px;border:2px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all 0.15s;background:white;}
+    .emoji-chip:hover{border-color:var(--primary);background:#F5F3FF;}
+    .emoji-chip.active{border-color:var(--primary);background:#F5F3FF;box-shadow:0 0 0 3px rgba(108,63,197,0.12);}
+
+    /* ── CATEGORÍAS ── */
+    .cats-row{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 0;scrollbar-width:none;}
+    .cats-row::-webkit-scrollbar{display:none;}
+    .cat-btn{background:#F5F3FF;border:2px solid transparent;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;white-space:nowrap;transition:all 0.2s;font-family:'Poppins',sans-serif;flex-shrink:0;}
+    .cat-btn:hover{border-color:var(--primary);}
+    .cat-btn.active{background:var(--primary);color:white;}
+
+    /* ── LISTA PRODUCTOS ── */
+    .prod-row{padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f9f9f9;transition:background 0.15s;}
+    .prod-row:hover{background:#FAFAFA;}
+    .prod-row:last-child{border-bottom:none;}
+    .prod-emoji-box{width:46px;height:46px;background:var(--bg);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+    .prod-info{flex:1;min-width:0;}
+    .prod-nombre{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .prod-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+    .prod-precio-badge{font-size:14px;font-weight:800;color:var(--primary);flex-shrink:0;}
+    .btn-del{width:32px;height:32px;border:none;background:#FEE2E2;border-radius:9px;color:#DC2626;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;margin-left:6px;}
+    .btn-del:hover{background:#DC2626;color:white;}
+
+    /* ── BTN GUARDAR ── */
+    .btn-guardar{width:100%;padding:15px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border:none;border-radius:16px;color:white;font-size:15px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(108,63,197,0.3);transition:all 0.2s;}
+    .btn-guardar:hover{transform:translateY(-2px);}
+    .btn-guardar:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+    /* ── STATS ── */
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;}
+    .stat-box{background:var(--bg);border-radius:14px;padding:14px;text-align:center;}
+    .stat-val{font-size:20px;font-weight:800;color:var(--primary);}
+    .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+
+    /* ── CLOUD BANNER ── */
+    .cloud-banner{background:linear-gradient(135deg,#1E1B4B,#4C1D95);border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+    .cloud-banner i{font-size:26px;color:#A78BFA;flex-shrink:0;}
+    .cloud-banner-txt strong{color:white;font-size:13px;display:block;}
+    .cloud-banner-txt span{color:rgba(255,255,255,0.7);font-size:11px;}
+
+    /* ── EMPTY ── */
+    .empty-state{padding:36px 20px;text-align:center;color:var(--muted);}
+    .empty-state i{font-size:48px;opacity:.15;display:block;margin-bottom:12px;}
+    .empty-state p{font-size:13px;line-height:1.7;}
+
+    /* ── LOADING ── */
+    .loading-box{padding:36px 20px;text-align:center;color:var(--muted);}
+    .loading-spinner{width:40px;height:40px;border:4px solid #EDE9FE;border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 14px;}
+    .loading-box p{font-size:13px;}
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;padding:4px 10px;}
+    .nav-item i{font-size:20px;}
+    .nav-item.active{color:var(--primary);}
+
+    @media(min-width:768px){
+      .main{max-width:680px;margin-left:auto;margin-right:auto;padding:0 20px;margin-top:-24px;}
+      .bottom-nav{display:none;}
+      .navbar-custom{padding:14px 40px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar-custom">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon">🛒</div>
+      <div class="brand-text">
+        <strong>Mi Negocio Digital</strong>
+        <span>Minimarket</span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="sync-badge syncing" id="syncBadge">
+        <i class="bi bi-cloud-arrow-up spin"></i> Sincronizando...
+      </span>
+      <div class="d-none d-md-flex" style="gap:8px;">
+        <a href="index.html"    class="btn-nav"><i class="bi bi-house"></i> Inicio</a>
+        <a href="ventas.html"   class="btn-nav"><i class="bi bi-plus-circle"></i> Ventas</a>
+        <a href="productos.html" class="btn-nav active"><i class="bi bi-bag"></i> Productos</a>
+        <a href="reportes.html" class="btn-nav"><i class="bi bi-bar-chart"></i> Reportes</a>
+        <a href="qr.html"       class="btn-nav"><i class="bi bi-qr-code"></i> QR</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80" alt="Productos"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">☁️ Sincronizado en la nube</div>
+      <div class="hero-title">Mis Productos</div>
+      <div class="hero-sub">Agrega productos y se actualizan en todos tus dispositivos</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- CLOUD BANNER -->
+    <div class="cloud-banner">
+      <i class="bi bi-cloud-check-fill"></i>
+      <div class="cloud-banner-txt">
+        <strong>☁️ Sincronización activa con JSONBin</strong>
+        <span>Tus productos se guardan en la nube y se ven en todos los dispositivos en tiempo real</span>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="card-box">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="statTotal">—</div>
+          <div class="stat-lbl">Productos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMin">—</div>
+          <div class="stat-lbl">Precio min.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMax">—</div>
+          <div class="stat-lbl">Precio max.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO AGREGAR -->
+    <div class="card-box">
+      <div class="card-header-g" style="background:linear-gradient(135deg,var(--yellow),#fbbf24);">
+        <h5><i class="bi bi-plus-circle-fill me-2"></i>Agregar producto</h5>
+        <p>Se guardará en la nube automáticamente</p>
+      </div>
+      <div class="card-pad">
+
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label class="form-lbl">
+            <i class="bi bi-bag" style="color:var(--primary)"></i> Nombre del producto *
+          </label>
+          <input type="text" id="inpNombre" class="inp"
+                 placeholder="Ej: Gaseosa Inca Kola 500ml" autocomplete="off"/>
+        </div>
+
+        <!-- Precio + Categoría -->
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-lbl">
+              <i class="bi bi-tag" style="color:var(--primary)"></i> Precio *
+            </label>
+            <div class="inp-wrap">
+              <span class="inp-pre">S/</span>
+              <input type="number" id="inpPrecio" class="inp-suf"
+                     placeholder="0.00" min="0" step="0.10"/>
+            </div>
+          </div>
+          <div class="col-6">
+            <label class="form-lbl">
+              <i class="bi bi-grid" style="color:var(--primary)"></i> Categoría
+            </label>
+            <input type="text" id="inpCategoria" class="inp"
+                   placeholder="Bebidas, Abarrotes..."/>
+          </div>
+        </div>
+
+        <!-- Emoji -->
+        <div class="mb-3">
+          <label class="form-lbl">
+            <i class="bi bi-emoji-smile" style="color:var(--primary)"></i> Ícono del producto
+          </label>
+          <input type="text" id="inpEmoji" class="inp"
+                 placeholder="Escribe o elige un emoji 👇" maxlength="4"/>
+          <div class="emoji-grid" id="emojiGrid">
+            <span class="emoji-chip active" onclick="selEmoji(this,'🥤')">🥤</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🍞')">🍞</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🍚')">🍚</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🥛')">🥛</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🧃')">🧃</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🍫')">🍫</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🧴')">🧴</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🧹')">🧹</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🥩')">🥩</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🍳')">🍳</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🧂')">🧂</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🍬')">🍬</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🧇')">🧇</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'🫙')">🫙</span>
+            <span class="emoji-chip" onclick="selEmoji(this,'📦')">📦</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-guardar" id="btnGuardar" onclick="agregarProducto()">
+          <i class="bi bi-cloud-upload-fill" style="font-size:18px"></i>
+          Guardar en la nube
+        </button>
+      </div>
+    </div>
+
+    <!-- CATÁLOGO -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FAFAFA,#F5F3FF);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <i class="bi bi-bag-check-fill" style="color:var(--primary);font-size:18px"></i>
+          <span style="font-size:14px;font-weight:700;">Catálogo</span>
+          <span id="badgeTotal"
+                style="background:var(--primary);color:white;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;">
+            0
+          </span>
+        </div>
+        <button onclick="recargarNube()"
+                style="font-size:11px;color:var(--primary);background:none;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;">
+          <i class="bi bi-arrow-clockwise"></i> Actualizar
+        </button>
+      </div>
+
+      <!-- Filtro categorías -->
+      <div class="cats-row" id="catsRow">
+        <button class="cat-btn active" onclick="filtrarCat(this,'')">Todos</button>
+      </div>
+      <div style="height:8px;"></div>
+
+      <!-- Lista -->
+      <div id="listaProductos">
+        <div class="loading-box">
+          <div class="loading-spinner"></div>
+          <p>Cargando desde la nube ☁️</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ── BOTTOM NAV ── -->
+  <nav class="bottom-nav">
+    <a href="index.html"     class="nav-item"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="ventas.html"    class="nav-item"><i class="bi bi-plus-circle"></i>Venta</a>
+    <a href="productos.html" class="nav-item active"><i class="bi bi-bag-fill"></i>Productos</a>
+    <a href="reportes.html"  class="nav-item"><i class="bi bi-bar-chart"></i>Reportes</a>
+    <a href="qr.html"        class="nav-item"><i class="bi bi-qr-code-scan"></i>QR</a>
+  </nav>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- app.js DEBE ir antes de este script -->
+  <script src="js/app.js"></script>
+  <script>
+    var emojiActual = '🥤';
+    var catActual   = '';
+    var todosProds  = [];
+
+    // ── INIT ─────────────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', function(){
+      setSyncBadge('syncing');
+      pullProductos(function(prods){
+        todosProds = prods;
+        renderProductos(prods);
+        renderStats(prods);
+        renderCats(prods);
+        setSyncBadge('ok');
+      });
+    });
+
+    // ── SYNC BADGE ────────────────────────────────────────────
+    function setSyncBadge(estado){
+      var el = document.getElementById('syncBadge');
+      if(!el) return;
+      el.className = 'sync-badge ' + estado;
+      if(estado === 'syncing'){
+        el.innerHTML = '<i class="bi bi-cloud-arrow-up spin"></i> Sincronizando...';
+      } else if(estado === 'ok'){
+        el.innerHTML = '<i class="bi bi-cloud-check-fill"></i> Sincronizado ✓';
+        setTimeout(function(){
+          el.innerHTML = '<i class="bi bi-cloud-fill"></i> En la nube';
+        }, 2000);
+      } else {
+        el.innerHTML = '<i class="bi bi-cloud-slash"></i> Sin conexión';
+      }
+    }
+
+    // ── EMOJI ─────────────────────────────────────────────────
+    function selEmoji(el, emoji){
+      document.querySelectorAll('.emoji-chip').forEach(function(c){
+        c.classList.remove('active');
+      });
+      el.classList.add('active');
+      emojiActual = emoji;
+      document.getElementById('inpEmoji').value = emoji;
+    }
+
+    // ── AGREGAR PRODUCTO ──────────────────────────────────────
+    function agregarProducto(){
+      var nombre    = document.getElementById('inpNombre').value.trim();
+      var precio    = parseFloat(document.getElementById('inpPrecio').value);
+      var categoria = document.getElementById('inpCategoria').value.trim() || 'General';
+      var emoji     = document.getElementById('inpEmoji').value.trim() || emojiActual || '📦';
+
+      if(!nombre){
+        Swal.fire({icon:'warning',title:'Falta el nombre',
+          text:'Ingresa el nombre del producto.',
+          confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}});
+        return;
+      }
+      if(isNaN(precio) || precio <= 0){
+        Swal.fire({icon:'warning',title:'Precio inválido',
+          text:'Ingresa un precio mayor a 0.',
+          confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}});
+        return;
+      }
+
+      var btn = document.getElementById('btnGuardar');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="bi bi-cloud-arrow-up spin" style="font-size:18px"></i> Guardando en nube...';
+      setSyncBadge('syncing');
+
+      var nuevo = {
+        id       : Date.now(),
+        nombre   : nombre,
+        precio   : precio,
+        categoria: categoria,
+        emoji    : emoji,
+        fecha    : new Date().toISOString()
+      };
+
+      var lista = obtenerProductos();
+      lista.push(nuevo);
+
+      pushProductos(lista, function(ok){
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-cloud-upload-fill" style="font-size:18px"></i> Guardar en la nube';
+
+        todosProds = lista;
+        renderProductos(lista);
+        renderStats(lista);
+        renderCats(lista);
+
+        if(ok){
+          setSyncBadge('ok');
+          document.getElementById('inpNombre').value    = '';
+          document.getElementById('inpPrecio').value    = '';
+          document.getElementById('inpCategoria').value = '';
+          document.getElementById('inpEmoji').value     = '';
+          Swal.fire({
+            icon:'success',
+            title:'✅ Guardado en la nube',
+            html:'<b>' + nombre + '</b> ya está disponible<br>en todos tus dispositivos ☁️',
+            confirmButtonColor:'#6C3FC5',
+            timer:2200, showConfirmButton:false,
+            customClass:{popup:'rounded-4'}
+          });
+        } else {
+          setSyncBadge('error');
+          Swal.fire({
+            icon:'warning', title:'Sin conexión',
+            text:'Guardado localmente. Se sincronizará cuando haya internet.',
+            confirmButtonColor:'#6C3FC5',
+            customClass:{popup:'rounded-4'}
+          });
+        }
+      });
+    }
+
+    // ── ELIMINAR ──────────────────────────────────────────────
+    function borrarProducto(id){
+      Swal.fire({
+        icon:'warning', title:'¿Eliminar producto?',
+        text:'Se eliminará de la nube y de todos los dispositivos.',
+        showCancelButton:true,
+        confirmButtonText:'Sí, eliminar',
+        cancelButtonText:'Cancelar',
+        confirmButtonColor:'#DC2626',
+        customClass:{popup:'rounded-4'}
+      }).then(function(r){
+        if(!r.isConfirmed) return;
+        setSyncBadge('syncing');
+        var lista = obtenerProductos().filter(function(p){ return p.id !== id; });
+        pushProductos(lista, function(ok){
+          setSyncBadge(ok ? 'ok' : 'error');
+          todosProds = lista;
+          renderProductos(lista);
+          renderStats(lista);
+          renderCats(lista);
+        });
+      });
+    }
+
+    // ── RECARGAR DESDE NUBE ───────────────────────────────────
+    function recargarNube(){
+      setSyncBadge('syncing');
+      pullProductos(function(prods){
+        todosProds = prods;
+        renderProductos(prods);
+        renderStats(prods);
+        renderCats(prods);
+        setSyncBadge('ok');
+        Swal.fire({
+          icon:'success', title:'Actualizado ☁️',
+          text:'Productos sincronizados desde la nube.',
+          timer:1500, showConfirmButton:false,
+          customClass:{popup:'rounded-4'}
+        });
+      });
+    }
+
+    // ── FILTRAR CATEGORÍA ─────────────────────────────────────
+    function filtrarCat(el, cat){
+      document.querySelectorAll('.cat-btn').forEach(function(b){
+        b.classList.remove('active');
+      });
+      el.classList.add('active');
+      catActual = cat;
+      var filtrados = cat
+        ? todosProds.filter(function(p){ return p.categoria === cat; })
+        : todosProds;
+      renderProductos(filtrados);
+    }
+
+    // ── RENDER CATEGORÍAS ─────────────────────────────────────
+    function renderCats(prods){
+      var cats = prods
+        .map(function(p){ return p.categoria || 'General'; })
+        .filter(function(v, i, a){ return a.indexOf(v) === i; });
+      var row = document.getElementById('catsRow');
+      if(!row) return;
+      row.innerHTML =
+        '<button class="cat-btn' + (!catActual ? ' active' : '') +
+        '" onclick="filtrarCat(this,\'\')">Todos</button>' +
+        cats.map(function(c){
+          return '<button class="cat-btn' + (catActual === c ? ' active' : '') +
+                 '" onclick="filtrarCat(this,\'' + c + '\')">' + c + '</button>';
+        }).join('');
+    }
+
+    // ── RENDER ESTADÍSTICAS ───────────────────────────────────
+    function renderStats(prods){
+      document.getElementById('statTotal').textContent  = prods.length;
+      document.getElementById('badgeTotal').textContent = prods.length;
+      if(prods.length === 0){
+        document.getElementById('statMin').textContent = 'S/ 0';
+        document.getElementById('statMax').textContent = 'S/ 0';
+      } else {
+        var precios = prods.map(function(p){ return p.precio; });
+        document.getElementById('statMin').textContent = 'S/ ' + Math.min.apply(null, precios).toFixed(2);
+        document.getElementById('statMax').textContent = 'S/ ' + Math.max.apply(null, precios).toFixed(2);
+      }
+    }
+
+    // ── RENDER LISTA ──────────────────────────────────────────
+    function renderProductos(prods){
+      var cont = document.getElementById('listaProductos');
+      if(!cont) return;
+      if(prods.length === 0){
+        cont.innerHTML =
+          '<div class="empty-state">' +
+            '<i class="bi bi-bag-x"></i>' +
+            '<p>No hay productos aún.<br>' +
+            '<strong style="color:var(--primary)">¡Agrega tu primer producto!</strong></p>' +
+          '</div>';
+        return;
+      }
+      cont.innerHTML = prods.map(function(p){
+        return (
+          '<div class="prod-row">' +
+            '<div class="prod-emoji-box">' + (p.emoji || '📦') + '</div>' +
+            '<div class="prod-info">' +
+              '<div class="prod-nombre">' + p.nombre + '</div>' +
+              '<div class="prod-meta">' +
+                '<span style="background:#F5F3FF;color:var(--primary);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">' +
+                  (p.categoria || 'General') +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="prod-precio-badge">S/ ' + parseFloat(p.precio).toFixed(2) + '</div>' +
+            '<button class="btn-del" onclick="borrarProducto(' + p.id + ')">' +
+              '<i class="bi bi-trash"></i>' +
+            '</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+  </script>
+</body>
+</html>

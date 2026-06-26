@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Negocio Digital — Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <style>
+    :root {
+      --primary:#6C3FC5; --primary-light:#8B5CF6;
+      --green:#10B981; --yellow:#F59E0B; --red:#EF4444;
+      --bg:#F5F3FF; --text:#1E1B4B; --muted:#6B7280;
+      --border:#E5E7EB; --radius:18px;
+      --shadow:0 4px 24px rgba(108,63,197,0.10);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;}
+
+    /* NAVBAR */
+    .navbar-custom{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);padding:14px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(108,63,197,0.3);display:flex;justify-content:space-between;align-items:center;}
+    .navbar-brand-custom{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .brand-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;}
+    .brand-text h6{font-size:11px;font-weight:400;opacity:.85;margin:0;letter-spacing:1px;text-transform:uppercase;color:white;}
+    .brand-text strong{font-size:17px;font-weight:700;display:block;line-height:1.2;color:white;}
+    .btn-nav{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:10px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;text-decoration:none;}
+    .btn-nav:hover{background:rgba(255,255,255,0.25);color:white;}
+    .btn-nav.active{background:rgba(255,255,255,0.3);font-weight:600;}
+    .navbar-right{display:flex;align-items:center;gap:8px;}
+
+    /* HERO con imagen Cusco */
+    .hero{position:relative;height:260px;overflow:hidden;}
+    .hero-img{width:100%;height:100%;object-fit:cover;display:block;}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(108,63,197,0.55) 0%,rgba(30,27,75,0.85) 100%);}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 32px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:white;margin-bottom:10px;backdrop-filter:blur(4px);}
+    .hero-title{font-size:26px;font-weight:800;color:white;line-height:1.2;margin-bottom:4px;}
+    .hero-sub{font-size:13px;color:rgba(255,255,255,0.85);}
+    .hero-date{font-size:11px;color:rgba(255,255,255,0.7);margin-top:6px;}
+
+    /* STATS */
+    .main{padding:0 16px;margin-top:-24px;position:relative;z-index:10;}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+    .stat-card{background:white;border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+    .stat-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.08;}
+    .stat-card.ventas::before{background:var(--primary);}
+    .stat-card.ingresos::before{background:var(--green);}
+    .stat-card.digital::before{background:var(--yellow);}
+    .stat-card.clientes::before{background:var(--red);}
+    .stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
+    .stat-icon.v{background:#EDE9FE;color:var(--primary);}
+    .stat-icon.i{background:#D1FAE5;color:var(--green);}
+    .stat-icon.d{background:#FEF3C7;color:var(--yellow);}
+    .stat-icon.c{background:#FEE2E2;color:var(--red);}
+    .stat-val{font-size:22px;font-weight:800;color:var(--text);}
+    .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+
+    /* ACCIONES RÁPIDAS */
+    .section-title{font-size:14px;font-weight:700;color:var(--text);margin:16px 0 10px;display:flex;align-items:center;gap:8px;}
+    .acciones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+    .accion-btn{background:white;border-radius:16px;padding:16px 10px;text-align:center;text-decoration:none;box-shadow:var(--shadow);transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid transparent;}
+    .accion-btn:hover{transform:translateY(-3px);border-color:var(--primary);}
+    .accion-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .accion-txt{font-size:11px;font-weight:600;color:var(--text);}
+
+    /* CARD GENÉRICA */
+    .card-box{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+    .card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+    .card-head h6{font-size:14px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;}
+    .card-head a{font-size:12px;color:var(--primary);text-decoration:none;font-weight:600;}
+
+    /* VENTAS RECIENTES */
+    .venta-item{padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f9f9f9;}
+    .venta-item:last-child{border-bottom:none;}
+    .venta-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+    .venta-info{flex:1;min-width:0;}
+    .venta-prod{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .venta-meta{font-size:11px;color:var(--muted);margin-top:1px;}
+    .venta-monto{font-size:14px;font-weight:700;color:var(--primary);flex-shrink:0;}
+    .badge-mp{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:2px;}
+    .empty-state{padding:32px 20px;text-align:center;color:var(--muted);}
+    .empty-state i{font-size:44px;opacity:.2;display:block;margin-bottom:10px;}
+    .empty-state p{font-size:13px;line-height:1.6;}
+
+    /* BANNER CUSCO */
+    .banner-cusco{border-radius:var(--radius);overflow:hidden;margin-bottom:14px;position:relative;height:120px;}
+    .banner-cusco img{width:100%;height:100%;object-fit:cover;}
+    .banner-cusco-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(108,63,197,0.8),rgba(139,92,246,0.4));display:flex;align-items:center;padding:0 20px;gap:14px;}
+    .banner-cusco-txt h6{color:white;font-size:14px;font-weight:700;margin:0;}
+    .banner-cusco-txt p{color:rgba(255,255,255,0.85);font-size:11px;margin:4px 0 0;}
+    .banner-btn{background:white;color:var(--primary);border:none;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+
+    /* BOTTOM NAV */
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;padding:4px 10px;}
+    .nav-item i{font-size:20px;}
+    .nav-item.active{color:var(--primary);}
+    .nav-item.active i{font-size:22px;}
+
+    @media(min-width:768px){
+      .hero{height:320px;}
+      .main{max-width:900px;margin-left:auto;margin-right:auto;padding:0 24px;margin-top:-28px;}
+      .stats-grid{grid-template-columns:repeat(4,1fr);}
+      .acciones-grid{grid-template-columns:repeat(5,1fr);}
+      .bottom-nav{display:none;}
+      .navbar-custom{padding:14px 40px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar-custom">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon">🛒</div>
+      <div class="brand-text">
+        <h6>Minimarket</h6>
+        <strong>Mi Negocio Digital</strong>
+      </div>
+    </a>
+    <div class="navbar-right d-none d-md-flex">
+      <a href="index.html" class="btn-nav active"><i class="bi bi-house"></i> Inicio</a>
+      <a href="ventas.html" class="btn-nav"><i class="bi bi-plus-circle"></i> Ventas</a>
+      <a href="productos.html" class="btn-nav"><i class="bi bi-bag"></i> Productos</a>
+      <a href="reportes.html" class="btn-nav"><i class="bi bi-bar-chart"></i> Reportes</a>
+      <a href="qr.html" class="btn-nav"><i class="bi bi-qr-code"></i> QR</a>
+    </div>
+  </nav>
+
+  <!-- HERO CON CUSCO -->
+  <div class="hero">
+    <img class="hero-img"
+         src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1200&q=80"
+         alt="Cusco"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🏔️ Cusco, Perú</div>
+      <div class="hero-title" id="heroNombre">Mi Negocio Digital</div>
+      <div class="hero-sub">🛒 Minimarket · Panel de control</div>
+      <div class="hero-date" id="heroFecha"></div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card ventas">
+        <div class="stat-icon v"><i class="bi bi-bag-check-fill"></i></div>
+        <div class="stat-val" id="totalVentas">0</div>
+        <div class="stat-lbl">Ventas hoy</div>
+      </div>
+      <div class="stat-card ingresos">
+        <div class="stat-icon i"><i class="bi bi-cash-stack"></i></div>
+        <div class="stat-val" id="totalIngresos">S/ 0</div>
+        <div class="stat-lbl">Ingresos hoy</div>
+      </div>
+      <div class="stat-card digital">
+        <div class="stat-icon d"><i class="bi bi-phone-fill"></i></div>
+        <div class="stat-val" id="pagosDigitales">0</div>
+        <div class="stat-lbl">Pagos digitales</div>
+      </div>
+      <div class="stat-card clientes">
+        <div class="stat-icon c"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-val" id="clientesAtendidos">0</div>
+        <div class="stat-lbl">Clientes</div>
+      </div>
+    </div>
+
+    <!-- BANNER PRODUCTOS -->
+    <div class="banner-cusco">
+      <img src="https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?w=800&q=80" alt="Mercado Cusco"/>
+      <div class="banner-cusco-overlay">
+        <div class="banner-cusco-txt" style="flex:1">
+          <h6>🛍️ Gestiona tus productos</h6>
+          <p>Agrega tu catálogo y comparte el QR con tus clientes</p>
+        </div>
+        <button class="banner-btn" onclick="location.href='productos.html'">Ver →</button>
+      </div>
+    </div>
+
+    <!-- ACCIONES RÁPIDAS -->
+    <div class="section-title"><i class="bi bi-lightning-fill" style="color:var(--yellow)"></i> Acciones rápidas</div>
+    <div class="acciones-grid">
+      <a href="ventas.html" class="accion-btn">
+        <div class="accion-icon" style="background:#EDE9FE">💰</div>
+        <span class="accion-txt">Nueva venta</span>
+      </a>
+      <a href="productos.html" class="accion-btn">
+        <div class="accion-icon" style="background:#D1FAE5">🛒</div>
+        <span class="accion-txt">Productos</span>
+      </a>
+      <a href="qr.html" class="accion-btn">
+        <div class="accion-icon" style="background:#DBEAFE">📱</div>
+        <span class="accion-txt">Cobrar QR</span>
+      </a>
+      <a href="reportes.html" class="accion-btn">
+        <div class="accion-icon" style="background:#FEF3C7">📊</div>
+        <span class="accion-txt">Reportes</span>
+      </a>
+      <a href="#" class="accion-btn" onclick="abrirWhatsApp();return false;">
+        <div class="accion-icon" style="background:#D1FAE5">💬</div>
+        <span class="accion-txt">WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- VENTAS RECIENTES -->
+    <div class="card-box">
+      <div class="card-head">
+        <h6><i class="bi bi-clock-history" style="color:var(--primary)"></i> Ventas recientes</h6>
+        <a href="ventas.html">Ver todas →</a>
+      </div>
+      <div id="ventasRecientes"></div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="ventas.html" class="nav-item"><i class="bi bi-plus-circle"></i>Venta</a>
+    <a href="productos.html" class="nav-item"><i class="bi bi-bag"></i>Productos</a>
+    <a href="reportes.html" class="nav-item"><i class="bi bi-bar-chart"></i>Reportes</a>
+    <a href="qr.html" class="nav-item"><i class="bi bi-qr-code-scan"></i>QR</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Fecha
+    var dias   = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    var meses  = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var hoy    = new Date();
+    document.getElementById('heroFecha').textContent =
+      dias[hoy.getDay()] + ', ' + hoy.getDate() + ' de ' + meses[hoy.getMonth()] + ' ' + hoy.getFullYear();
+
+    // Nombre negocio
+    var nombre = localStorage.getItem('nombreNegocio') || 'Mi Negocio Digital';
+    document.getElementById('heroNombre').textContent = nombre;
+
+    // Stats
+    var tots = calcularTotales();
+    document.getElementById('totalVentas').textContent      = tots.totalVentas;
+    document.getElementById('totalIngresos').textContent    = 'S/ ' + tots.totalIngresos.toFixed(2);
+    document.getElementById('pagosDigitales').textContent   = tots.pagosDigitales;
+    document.getElementById('clientesAtendidos').textContent= tots.clientesAtendidos;
+
+    // Ventas recientes
+    var colores = {'Yape':'#EDE9FE','Plin':'#D1FAE5','QR':'#DBEAFE','Efectivo':'#F3F4F6','Tunki':'#FEF3C7','Lukita':'#DBEAFE'};
+    var iconos  = {'Yape':'💜','Plin':'💚','QR':'📱','Efectivo':'💵','Tunki':'🟠','Lukita':'🔵'};
+    var ventas  = obtenerVentas().reverse().slice(0,5);
+    var cont    = document.getElementById('ventasRecientes');
+
+    if(ventas.length === 0){
+      cont.innerHTML =
+        '<div class="empty-state">' +
+          '<i class="bi bi-bag-x"></i>' +
+          '<p>Aún no hay ventas registradas.<br>' +
+          '<strong style="color:var(--primary)">¡Registra tu primera venta!</strong></p>' +
+        '</div>';
+    } else {
+      cont.innerHTML = ventas.map(function(v){
+        var col  = colores[v.metodoPago] || '#F3F4F6';
+        var ico  = iconos[v.metodoPago]  || '💳';
+        var hora = new Date(v.fecha).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+        return (
+          '<div class="venta-item">' +
+            '<div class="venta-icon" style="background:'+col+'">'+ico+'</div>' +
+            '<div class="venta-info">' +
+              '<div class="venta-prod">'+v.producto+'</div>' +
+              '<div class="venta-meta">'+hora+' · '+v.cantidad+' unid. · '+v.cliente+'</div>' +
+            '</div>' +
+            '<div style="text-align:right">' +
+              '<div class="venta-monto">S/ '+v.total.toFixed(2)+'</div>' +
+              '<span class="badge-mp" style="background:'+col+';color:#374151">'+v.metodoPago+'</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+  </script>
+</body>
+</html> 

@@ -1,0 +1,175 @@
+/* ============================================================
+   MI NEGOCIO DIGITAL — estilos.css
+   Variables y utilidades globales compartidas
+============================================================ */
+
+:root {
+  --primary:      #6C3FC5;
+  --primary-dark: #4e2d91;
+  --primary-light:#8B5CF6;
+  --secondary:    #10B981;
+  --accent:       #F59E0B;
+  --danger:       #EF4444;
+  --info:         #3B82F6;
+  --bg:           #F5F3FF;
+  --card-bg:      #FFFFFF;
+  --text:         #1E1B4B;
+  --text-muted:   #6B7280;
+  --border:       #E5E7EB;
+  --shadow:       0 4px 24px rgba(108,63,197,0.10);
+  --radius:       18px;
+}
+
+/* ── RESET BÁSICO ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ── SELECCIÓN DE TEXTO ── */
+::selection { background: #DDD6FE; color: var(--primary-dark); }
+
+/* ── ANIMACIONES ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeInUp  { animation: fadeInUp  0.4s ease both; }
+.animate-fadeIn    { animation: fadeIn    0.3s ease both; }
+.animate-slideIn   { animation: slideInRight 0.35s ease both; }
+
+/* ── UTILIDADES ── */
+.text-primary-custom { color: var(--primary) !important; }
+.text-secondary-custom { color: var(--secondary) !important; }
+.bg-primary-custom { background: var(--primary) !important; }
+.rounded-custom { border-radius: var(--radius) !important; }
+.shadow-custom { box-shadow: var(--shadow) !important; }
+
+/* ── BADGES MÉTODO DE PAGO ── */
+.badge-metodo {
+  font-size: 10px; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px;
+  display: inline-block; white-space: nowrap;
+}
+.badge-efectivo { background: #FEF3C7; color: #92400E; }
+.badge-yape     { background: #EDE9FE; color: #5B21B6; }
+.badge-plin     { background: #D1FAE5; color: #065F46; }
+.badge-qr       { background: #DBEAFE; color: #1E40AF; }
+.badge-tunki    { background: #FEF3C7; color: #92400E; }
+.badge-lukita   { background: #DBEAFE; color: #1E40AF; }
+.badge-otro     { background: #F3F4F6; color: #374151; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state i {
+  font-size: 52px; opacity: 0.25;
+  display: block; margin-bottom: 14px;
+}
+.empty-state p { font-size: 14px; line-height: 1.6; }
+
+/* ── LOADING SPINNER ── */
+.spinner {
+  width: 36px; height: 36px;
+  border: 4px solid #EDE9FE;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── TOAST PERSONALIZADO ── */
+.toast-custom {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: white;
+  padding: 12px 24px; border-radius: 30px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 9999; opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.toast-custom.show {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* ── CARD GENÉRICA ── */
+.card-custom {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-custom:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(108,63,197,0.15);
+}
+
+/* ── FORMULARIOS ── */
+.input-custom {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; background: white;
+}
+.input-custom:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108,63,197,0.12);
+  outline: none;
+}
+
+/* ── BOTÓN PRIMARIO ── */
+.btn-primary-custom {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border: none; border-radius: 14px;
+  color: white; font-family: 'Poppins', sans-serif;
+  font-weight: 700; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(108,63,197,0.35);
+}
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(108,63,197,0.45);
+}
+.btn-primary-custom:active { transform: scale(0.98); }
+
+/* ── RESPONSIVE HELPERS ── */
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 768px) {
+  .hide-desktop { display: none !important; }
+}

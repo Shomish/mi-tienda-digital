@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrar Venta · Mi Negocio Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <style>
+    :root{--primary:#6C3FC5;--primary-light:#8B5CF6;--green:#10B981;--yellow:#F59E0B;--red:#EF4444;--bg:#F5F3FF;--text:#1E1B4B;--muted:#6B7280;--border:#E5E7EB;--radius:18px;--shadow:0 4px 24px rgba(108,63,197,0.10);}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px;}
+
+    /* NAV */
+    .navbar-custom{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:14px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(108,63,197,0.3);display:flex;justify-content:space-between;align-items:center;}
+    .navbar-brand-custom{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .brand-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .brand-text strong{color:white;font-size:16px;font-weight:700;display:block;}
+    .brand-text span{color:rgba(255,255,255,0.8);font-size:11px;}
+    .btn-nav{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:10px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-nav:hover{background:rgba(255,255,255,0.25);color:white;}
+    .btn-nav.active{background:rgba(255,255,255,0.3);font-weight:600;}
+
+    /* HERO */
+    .hero{position:relative;height:200px;overflow:hidden;}
+    .hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,185,129,0.5) 0%,rgba(30,27,75,0.88) 100%);}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:white;margin-bottom:8px;width:fit-content;backdrop-filter:blur(4px);}
+    .hero-title{font-size:24px;font-weight:800;color:white;}
+    .hero-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px;}
+
+    /* MAIN */
+    .main{padding:0 16px;margin-top:-24px;position:relative;z-index:10;}
+    .card-box{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+    .card-header-g{padding:16px 20px;color:white;}
+    .card-header-g h5{font-size:15px;font-weight:700;margin:0;}
+    .card-header-g p{font-size:12px;opacity:.85;margin:4px 0 0;}
+    .card-pad{padding:18px;}
+
+    /* FORM */
+    .form-lbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+    .inp{border:2px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;transition:all 0.2s;color:var(--text);}
+    .inp:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+    .inp-wrap{display:flex;}
+    .inp-pre{background:#F5F3FF;border:2px solid var(--border);border-right:none;border-radius:12px 0 0 12px;color:var(--primary);font-weight:700;font-size:14px;padding:0 14px;display:flex;align-items:center;flex-shrink:0;font-family:'Poppins',sans-serif;}
+    .inp-suf{border:2px solid var(--border);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;border-left:none;transition:all 0.2s;color:var(--text);}
+    .inp-suf:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+
+    /* SUGERENCIAS */
+    .sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+    .sug-chip{background:#F5F3FF;border:1px solid #DDD6FE;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--primary);cursor:pointer;transition:all 0.15s;font-family:'Poppins',sans-serif;}
+    .sug-chip:hover{background:var(--primary);color:white;border-color:var(--primary);}
+
+    /* MÉTODOS DE PAGO */
+    .metodos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+    .metodo-btn{border:2px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:all 0.2s;background:white;font-family:'Poppins',sans-serif;}
+    .metodo-btn:hover{border-color:var(--primary);background:#F5F3FF;}
+    .metodo-btn.active{border-color:var(--primary);background:#F5F3FF;box-shadow:0 0 0 3px rgba(108,63,197,0.12);}
+    .metodo-icon{font-size:24px;display:block;margin-bottom:4px;}
+    .metodo-name{font-size:11px;font-weight:700;color:var(--text);}
+
+    /* TOTAL BAR */
+    .total-bar{background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;box-shadow:0 4px 20px rgba(108,63,197,0.3);}
+    .total-lbl{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500;}
+    .total-val{font-size:28px;font-weight:800;color:white;}
+
+    /* BTN REGISTRAR */
+    .btn-registrar{width:100%;padding:16px;background:linear-gradient(135deg,var(--green),#34d399);border:none;border-radius:16px;color:white;font-size:16px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(16,185,129,0.35);transition:all 0.2s;margin-bottom:14px;}
+    .btn-registrar:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(16,185,129,0.45);}
+    .btn-registrar:active{transform:translateY(0);}
+
+    /* HISTORIAL */
+    .venta-row{padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f9f9f9;transition:background 0.15s;}
+    .venta-row:hover{background:#FAFAFA;}
+    .venta-row:last-child{border-bottom:none;}
+    .venta-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+    .venta-info{flex:1;min-width:0;}
+    .venta-prod{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .venta-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+    .venta-right{text-align:right;flex-shrink:0;}
+    .venta-monto{font-size:14px;font-weight:800;color:var(--primary);}
+    .badge-mp{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:3px;}
+    .btn-del-v{width:28px;height:28px;border:none;background:#FEE2E2;border-radius:8px;color:#DC2626;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;margin-left:8px;}
+    .btn-del-v:hover{background:#DC2626;color:white;}
+
+    /* RESUMEN DÍA */
+    .resumen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;}
+    .res-card{background:var(--bg);border-radius:14px;padding:14px;text-align:center;}
+    .res-val{font-size:20px;font-weight:800;color:var(--primary);}
+    .res-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+
+    .empty-state{padding:32px 20px;text-align:center;color:var(--muted);}
+    .empty-state i{font-size:44px;opacity:.2;display:block;margin-bottom:10px;}
+    .empty-state p{font-size:13px;line-height:1.6;}
+
+    /* BOTTOM NAV */
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;padding:4px 10px;}
+    .nav-item i{font-size:20px;}
+    .nav-item.active{color:var(--primary);}
+
+    @media(min-width:768px){
+      .main{max-width:680px;margin-left:auto;margin-right:auto;padding:0 20px;margin-top:-24px;}
+      .bottom-nav{display:none;}
+      .navbar-custom{padding:14px 40px;}
+      .metodos-grid{grid-template-columns:repeat(5,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar-custom">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon">🛒</div>
+      <div class="brand-text">
+        <strong>Mi Negocio Digital</strong>
+        <span>Minimarket</span>
+      </div>
+    </a>
+    <div class="d-none d-md-flex" style="gap:8px">
+      <a href="index.html" class="btn-nav"><i class="bi bi-house"></i> Inicio</a>
+      <a href="ventas.html" class="btn-nav active"><i class="bi bi-plus-circle"></i> Ventas</a>
+      <a href="productos.html" class="btn-nav"><i class="bi bi-bag"></i> Productos</a>
+      <a href="reportes.html" class="btn-nav"><i class="bi bi-bar-chart"></i> Reportes</a>
+      <a href="qr.html" class="btn-nav"><i class="bi bi-qr-code"></i> QR</a>
+    </div>
+  </nav>
+
+  <!-- HERO CUSCO -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1571893544028-06b07af6dade?w=1200&q=80" alt="Mercado Cusco"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">💰 Caja del día</div>
+      <div class="hero-title">Registrar Venta</div>
+      <div class="hero-sub">Anota cada venta y lleva el control de tu caja</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- RESUMEN DÍA -->
+    <div class="card-box">
+      <div class="resumen-grid">
+        <div class="res-card">
+          <div class="res-val" id="resVentas">0</div>
+          <div class="res-lbl">Ventas hoy</div>
+        </div>
+        <div class="res-card">
+          <div class="res-val" id="resIngresos">S/ 0</div>
+          <div class="res-lbl">Ingresos hoy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card-box">
+      <div class="card-header-g" style="background:linear-gradient(135deg,var(--green),#34d399)">
+        <h5><i class="bi bi-plus-circle-fill me-2"></i>Nueva venta</h5>
+        <p>Completa los datos y toca "Registrar"</p>
+      </div>
+      <div class="card-pad">
+
+        <!-- Producto -->
+        <div class="mb-3">
+          <label class="form-lbl"><i class="bi bi-bag" style="color:var(--primary)"></i> Producto o servicio *</label>
+          <input type="text" id="inpProducto" class="inp" placeholder="Ej: Gaseosa 500ml, Arroz 1kg..." autocomplete="off"/>
+          <div class="sugerencias" id="sugerencias">
+            <span class="sug-chip" onclick="setSug(this)">🥤 Gaseosa</span>
+            <span class="sug-chip" onclick="setSug(this)">🍞 Pan</span>
+            <span class="sug-chip" onclick="setSug(this)">🍚 Arroz 1kg</span>
+            <span class="sug-chip" onclick="setSug(this)">🥛 Leche</span>
+            <span class="sug-chip" onclick="setSug(this)">🧃 Jugo</span>
+            <span class="sug-chip" onclick="setSug(this)">🍫 Chocolate</span>
+          </div>
+        </div>
+
+        <!-- Cantidad y Precio -->
+        <div class="row g-3 mb-3">
+          <div class="col-5">
+            <label class="form-lbl"><i class="bi bi-hash" style="color:var(--primary)"></i> Cantidad *</label>
+            <input type="number" id="inpCantidad" class="inp" value="1" min="1" oninput="calcTotal()"/>
+          </div>
+          <div class="col-7">
+            <label class="form-lbl"><i class="bi bi-tag" style="color:var(--primary)"></i> Precio unitario *</label>
+            <div class="inp-wrap">
+              <span class="inp-pre">S/</span>
+              <input type="number" id="inpPrecio" class="inp-suf" placeholder="0.00" min="0" step="0.10" oninput="calcTotal()"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Método de pago -->
+        <div class="mb-3">
+          <label class="form-lbl"><i class="bi bi-credit-card" style="color:var(--primary)"></i> Método de pago *</label>
+          <div class="metodos-grid" id="metodosGrid">
+            <div class="metodo-btn active" onclick="selMetodo(this,'Efectivo')">
+              <span class="metodo-icon">💵</span>
+              <span class="metodo-name">Efectivo</span>
+            </div>
+            <div class="metodo-btn" onclick="selMetodo(this,'Yape')">
+              <span class="metodo-icon">💜</span>
+              <span class="metodo-name">Yape</span>
+            </div>
+            <div class="metodo-btn" onclick="selMetodo(this,'Plin')">
+              <span class="metodo-icon">💚</span>
+              <span class="metodo-name">Plin</span>
+            </div>
+            <div class="metodo-btn" onclick="selMetodo(this,'QR')">
+              <span class="metodo-icon">📱</span>
+              <span class="metodo-name">QR</span>
+            </div>
+            <div class="metodo-btn" onclick="selMetodo(this,'Tunki')">
+              <span class="metodo-icon">🟠</span>
+              <span class="metodo-name">Tunki</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cliente -->
+        <div class="mb-3">
+          <label class="form-lbl"><i class="bi bi-person" style="color:var(--primary)"></i> Cliente <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+          <input type="text" id="inpCliente" class="inp" placeholder="Nombre del cliente..." autocomplete="off"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total-bar">
+      <div>
+        <div class="total-lbl">Total a cobrar</div>
+        <div class="total-val" id="totalMostrar">S/ 0.00</div>
+      </div>
+      <div style="font-size:32px;opacity:.4">🧾</div>
+    </div>
+
+    <!-- BTN REGISTRAR -->
+    <button type="button" class="btn-registrar" id="btnRegistrar">
+      <i class="bi bi-check-circle-fill" style="font-size:20px"></i>
+      Registrar venta
+    </button>
+
+    <!-- HISTORIAL -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FAFAFA,#F5F3FF);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <i class="bi bi-clock-history" style="color:var(--primary);font-size:18px"></i>
+          <span style="font-size:14px;font-weight:700">Ventas de hoy</span>
+          <span style="background:var(--primary);color:white;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;" id="badgeVentas">0</span>
+        </div>
+        <button type="button" onclick="confirmarLimpiar()" style="font-size:11px;color:#DC2626;background:none;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;">
+          <i class="bi bi-trash"></i> Limpiar
+        </button>
+      </div>
+      <div id="historialVentas"></div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="ventas.html" class="nav-item active"><i class="bi bi-plus-circle-fill"></i>Venta</a>
+    <a href="productos.html" class="nav-item"><i class="bi bi-bag"></i>Productos</a>
+    <a href="reportes.html" class="nav-item"><i class="bi bi-bar-chart"></i>Reportes</a>
+    <a href="qr.html" class="nav-item"><i class="bi bi-qr-code-scan"></i>QR</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    var metodoPago = 'Efectivo';
+    var colores = {Yape:'#EDE9FE',Plin:'#D1FAE5',QR:'#DBEAFE',Efectivo:'#F3F4F6',Tunki:'#FEF3C7',Otro:'#F3F4F6'};
+    var iconos  = {Yape:'💜',Plin:'💚',QR:'📱',Efectivo:'💵',Tunki:'🟠',Otro:'💳'};
+
+    (function(){
+      document.getElementById('btnRegistrar').addEventListener('click', registrarVenta);
+      renderHistorial();
+      actualizarResumen();
+    })();
+
+    function setSug(el){
+      var txt = el.textContent.replace(/^[^\s]+\s/,'');
+      document.getElementById('inpProducto').value = txt;
+    }
+
+    function selMetodo(el, nombre){
+      document.querySelectorAll('.metodo-btn').forEach(function(b){b.classList.remove('active');});
+      el.classList.add('active');
+      metodoPago = nombre;
+    }
+
+    function calcTotal(){
+      var qty   = parseFloat(document.getElementById('inpCantidad').value)||0;
+      var price = parseFloat(document.getElementById('inpPrecio').value)||0;
+      document.getElementById('totalMostrar').textContent = 'S/ '+(qty*price).toFixed(2);
+    }
+
+    function registrarVenta(){
+      var producto = document.getElementById('inpProducto').value.trim();
+      var cantidad = parseInt(document.getElementById('inpCantidad').value)||0;
+      var precio   = parseFloat(document.getElementById('inpPrecio').value)||0;
+      var cliente  = document.getElementById('inpCliente').value.trim()||'Cliente general';
+
+      if(!producto){ Swal.fire({icon:'warning',title:'Falta el producto',text:'Ingresa el nombre del producto.',confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}}); return; }
+      if(cantidad<1){ Swal.fire({icon:'warning',title:'Cantidad inválida',text:'La cantidad debe ser mayor a 0.',confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}}); return; }
+      if(precio<=0){ Swal.fire({icon:'warning',title:'Precio inválido',text:'Ingresa un precio mayor a 0.',confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}}); return; }
+
+      var venta = {
+        id: Date.now(),
+        producto: producto,
+        cantidad: cantidad,
+        precio: precio,
+        total: cantidad * precio,
+        metodoPago: metodoPago,
+        cliente: cliente,
+        fecha: new Date().toISOString()
+      };
+
+      guardarVenta(venta);
+
+      // Reset
+      document.getElementById('inpProducto').value='';
+      document.getElementById('inpCantidad').value='1';
+      document.getElementById('inpPrecio').value='';
+      document.getElementById('inpCliente').value='';
+      document.getElementById('totalMostrar').textContent='S/ 0.00';
+
+      renderHistorial();
+      actualizarResumen();
+
+      Swal.fire({
+        icon:'success',
+        title:'✅ Venta registrada',
+        html:'<b>'+producto+'</b><br><span style="font-size:22px;font-weight:800;color:#6C3FC5">S/ '+(cantidad*precio).toFixed(2)+'</span>',
+        confirmButtonColor:'#6C3FC5',
+        timer:2000,
+        showConfirmButton:false,
+        customClass:{popup:'rounded-4'}
+      });
+    }
+
+    function actualizarResumen(){
+      var tots = calcularTotales();
+      document.getElementById('resVentas').textContent   = tots.totalVentas;
+      document.getElementById('resIngresos').textContent = 'S/ '+tots.totalIngresos.toFixed(2);
+      document.getElementById('badgeVentas').textContent = tots.totalVentas;
+    }
+
+    function renderHistorial(){
+      var ventas = obtenerVentas().reverse();
+      var hoy    = new Date().toDateString();
+      var hoyVentas = ventas.filter(function(v){ return new Date(v.fecha).toDateString()===hoy; });
+      var cont = document.getElementById('historialVentas');
+
+      if(hoyVentas.length===0){
+        cont.innerHTML='<div class="empty-state"><i class="bi bi-bag-x"></i><p>No hay ventas hoy.<br><strong style="color:var(--primary)">¡Registra tu primera venta!</strong></p></div>';
+        return;
+      }
+
+      cont.innerHTML = hoyVentas.map(function(v){
+        var col = colores[v.metodoPago]||'#F3F4F6';
+        var ico = iconos[v.metodoPago]||'💳';
+        var hora = new Date(v.fecha).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+        return (
+          '<div class="venta-row">'+
+            '<div class="venta-icon" style="background:'+col+'">'+ico+'</div>'+
+            '<div class="venta-info">'+
+              '<div class="venta-prod">'+v.producto+'</div>'+
+              '<div class="venta-meta">'+hora+' · '+v.cantidad+' unid. · '+v.cliente+'</div>'+
+            '</div>'+
+            '<div class="venta-right">'+
+              '<div class="venta-monto">S/ '+v.total.toFixed(2)+'</div>'+
+              '<span class="badge-mp" style="background:'+col+';color:#374151">'+v.metodoPago+'</span>'+
+            '</div>'+
+            '<button class="btn-del-v" onclick="borrarVenta('+v.id+')"><i class="bi bi-x"></i></button>'+
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function borrarVenta(id){
+      eliminarVenta(id);
+      renderHistorial();
+      actualizarResumen();
+    }
+
+    function confirmarLimpiar(){
+      Swal.fire({
+        icon:'warning',title:'¿Limpiar todo?',
+        text:'Se eliminarán todas las ventas del historial.',
+        showCancelButton:true,confirmButtonText:'Sí, limpiar',
+        cancelButtonText:'Cancelar',confirmButtonColor:'#DC2626',
+        customClass:{popup:'rounded-4'}
+      }).then(function(r){
+        if(r.isConfirmed){ limpiarVentas(); renderHistorial(); actualizarResumen(); }
+      });
+    }
+  </script>
+</body>
+</html>

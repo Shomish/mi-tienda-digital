@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cobrar con QR · Mi Negocio Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <style>
+    :root{--primary:#6C3FC5;--primary-light:#8B5CF6;--green:#10B981;--yellow:#F59E0B;--bg:#F5F3FF;--text:#1E1B4B;--muted:#6B7280;--border:#E5E7EB;--radius:18px;--shadow:0 4px 24px rgba(108,63,197,0.10);}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px;}
+
+    /* NAV */
+    .navbar-custom{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:14px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(108,63,197,0.3);display:flex;justify-content:space-between;align-items:center;}
+    .navbar-brand-custom{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .brand-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .brand-text strong{color:white;font-size:16px;font-weight:700;display:block;}
+    .brand-text span{color:rgba(255,255,255,0.8);font-size:11px;}
+    .btn-nav{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:10px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-nav:hover{background:rgba(255,255,255,0.25);color:white;}
+    .btn-nav.active{background:rgba(255,255,255,0.3);font-weight:600;}
+
+    /* HERO */
+    .hero{position:relative;height:200px;overflow:hidden;}
+    .hero img{width:100%;height:100%;object-fit:cover;object-position:center 50%;}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(108,63,197,0.55) 0%,rgba(30,27,75,0.90) 100%);}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:white;margin-bottom:8px;width:fit-content;backdrop-filter:blur(4px);}
+    .hero-title{font-size:24px;font-weight:800;color:white;}
+    .hero-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px;}
+
+    /* MAIN */
+    .main{padding:0 16px;margin-top:-24px;position:relative;z-index:10;}
+    .card-box{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+    .card-header-g{padding:16px 20px;color:white;}
+    .card-header-g h5{font-size:15px;font-weight:700;margin:0;}
+    .card-header-g p{font-size:12px;opacity:.85;margin:4px 0 0;}
+    .card-pad{padding:18px;}
+
+    /* TABS */
+    .tabs-row{display:flex;gap:0;background:#F5F3FF;border-radius:14px;padding:4px;margin-bottom:16px;}
+    .tab-btn{flex:1;padding:10px;border:none;background:transparent;border-radius:10px;font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;color:var(--muted);transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+    .tab-btn.active{background:white;color:var(--primary);box-shadow:0 2px 8px rgba(108,63,197,0.15);}
+
+    /* FORM */
+    .form-lbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+    .inp{border:2px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;transition:all 0.2s;color:var(--text);}
+    .inp:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+    .inp-wrap{display:flex;}
+    .inp-pre{background:#F5F3FF;border:2px solid var(--border);border-right:none;border-radius:12px 0 0 12px;color:var(--primary);font-weight:700;font-size:14px;padding:0 14px;display:flex;align-items:center;flex-shrink:0;}
+    .inp-suf{border:2px solid var(--border);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14px;font-family:'Poppins',sans-serif;width:100%;background:white;border-left:none;transition:all 0.2s;color:var(--text);}
+    .inp-suf:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(108,63,197,0.1);}
+
+    /* BILLETERAS */
+    .wallets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+    .wallet-btn{border:2px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:all 0.2s;background:white;font-family:'Poppins',sans-serif;}
+    .wallet-btn:hover{border-color:var(--primary);background:#F5F3FF;}
+    .wallet-btn.active{border-color:var(--primary);background:#F5F3FF;box-shadow:0 0 0 3px rgba(108,63,197,0.12);}
+    .wallet-icon{font-size:26px;display:block;margin-bottom:4px;}
+    .wallet-name{font-size:11px;font-weight:700;color:var(--text);}
+
+    /* QR DISPLAY */
+    .qr-container{background:white;border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px;border:2px solid #EDE9FE;}
+    .qr-box{display:inline-block;padding:16px;background:white;border-radius:16px;border:3px solid #EDE9FE;margin:0 auto 16px;}
+    .qr-box img, .qr-box canvas{border-radius:8px;}
+    .qr-monto{font-size:32px;font-weight:800;color:var(--primary);margin-bottom:4px;}
+    .qr-wallet{font-size:14px;color:var(--muted);margin-bottom:16px;}
+    .qr-tel{font-size:13px;font-weight:600;color:var(--text);background:#F5F3FF;border-radius:10px;padding:8px 16px;display:inline-block;margin-bottom:16px;}
+
+    /* BOTONES ACCIÓN */
+    .btns-accion{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .btn-accion{padding:13px;border:none;border-radius:14px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;}
+    .btn-accion.primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;box-shadow:0 4px 16px rgba(108,63,197,0.3);}
+    .btn-accion.primary:hover{transform:translateY(-1px);}
+    .btn-accion.secondary{background:#F5F3FF;color:var(--primary);border:2px solid #DDD6FE;}
+    .btn-accion.secondary:hover{background:#EDE9FE;}
+    .btn-accion.green{background:linear-gradient(135deg,var(--green),#34d399);color:white;box-shadow:0 4px 16px rgba(16,185,129,0.3);}
+    .btn-accion.green:hover{transform:translateY(-1px);}
+
+    /* DATOS PAGO */
+    .pago-item{padding:14px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #f9f9f9;}
+    .pago-item:last-child{border-bottom:none;}
+    .pago-icono{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+    .pago-datos{flex:1;}
+    .pago-nombre{font-size:13px;font-weight:700;}
+    .pago-valor{font-size:12px;color:var(--muted);margin-top:2px;font-family:monospace;letter-spacing:.5px;}
+    .btn-copiar-dato{width:32px;height:32px;border:none;background:#F5F3FF;border-radius:8px;color:var(--primary);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;}
+    .btn-copiar-dato:hover{background:var(--primary);color:white;}
+
+    /* TIENDA QR */
+    .tienda-box{background:linear-gradient(135deg,#1E1B4B,#4C1D95);border-radius:16px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;}
+    .tienda-box::before{content:'🏔️';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:52px;opacity:.12;}
+    .tienda-box h6{color:white;font-size:14px;font-weight:700;margin-bottom:6px;}
+    .tienda-box p{color:rgba(255,255,255,0.75);font-size:12px;margin-bottom:12px;line-height:1.6;}
+    .tienda-url{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 14px;font-size:11px;color:white;font-family:monospace;word-break:break-all;margin-bottom:12px;}
+    .tienda-btns{display:flex;gap:8px;flex-wrap:wrap;}
+    .btn-tienda{padding:9px 16px;border:none;border-radius:10px;font-size:12px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-tienda.white{background:white;color:var(--primary);}
+    .btn-tienda.white:hover{background:#EDE9FE;}
+    .btn-tienda.ghost{background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);}
+    .btn-tienda.ghost:hover{background:rgba(255,255,255,0.25);}
+
+    /* EMPTY */
+    .qr-empty{padding:40px 20px;text-align:center;color:var(--muted);}
+    .qr-empty i{font-size:52px;opacity:.15;display:block;margin-bottom:12px;}
+    .qr-empty p{font-size:13px;line-height:1.6;}
+
+    /* BOTTOM NAV */
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;padding:4px 10px;}
+    .nav-item i{font-size:20px;}
+    .nav-item.active{color:var(--primary);}
+
+    @media(min-width:768px){
+      .main{max-width:680px;margin-left:auto;margin-right:auto;padding:0 20px;margin-top:-24px;}
+      .bottom-nav{display:none;}
+      .navbar-custom{padding:14px 40px;}
+      .wallets-grid{grid-template-columns:repeat(5,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar-custom">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon">🛒</div>
+      <div class="brand-text">
+        <strong>Mi Negocio Digital</strong>
+        <span>Minimarket</span>
+      </div>
+    </a>
+    <div class="d-none d-md-flex" style="gap:8px">
+      <a href="index.html" class="btn-nav"><i class="bi bi-house"></i> Inicio</a>
+      <a href="ventas.html" class="btn-nav"><i class="bi bi-plus-circle"></i> Ventas</a>
+      <a href="productos.html" class="btn-nav"><i class="bi bi-bag"></i> Productos</a>
+      <a href="reportes.html" class="btn-nav"><i class="bi bi-bar-chart"></i> Reportes</a>
+      <a href="qr.html" class="btn-nav active"><i class="bi bi-qr-code"></i> QR</a>
+    </div>
+  </nav>
+
+  <!-- HERO CUSCO -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?w=1200&q=80" alt="Cusco Plaza"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">📱 Cobros digitales</div>
+      <div class="hero-title">Cobrar con QR</div>
+      <div class="hero-sub">Genera tu QR de cobro o comparte tu tienda online</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- TABS -->
+    <div style="padding:14px 0 0;">
+      <div class="tabs-row">
+        <button class="tab-btn active" onclick="setTab(this,'cobro')">
+          <i class="bi bi-qr-code"></i> QR de cobro
+        </button>
+        <button class="tab-btn" onclick="setTab(this,'tienda')">
+          <i class="bi bi-shop"></i> Tienda online
+        </button>
+        <button class="tab-btn" onclick="setTab(this,'datos')">
+          <i class="bi bi-credit-card"></i> Mis datos
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TAB COBRO ── -->
+    <div id="tabCobro">
+      <div class="card-box">
+        <div class="card-header-g" style="background:linear-gradient(135deg,var(--primary),var(--primary-light))">
+          <h5><i class="bi bi-qr-code-scan me-2"></i>Generar QR de cobro</h5>
+          <p>El cliente escanea y paga directo desde su billetera</p>
+        </div>
+        <div class="card-pad">
+          <!-- Billetera -->
+          <div class="mb-3">
+            <label class="form-lbl"><i class="bi bi-wallet2" style="color:var(--primary)"></i> Billetera digital</label>
+            <div class="wallets-grid">
+              <div class="wallet-btn active" onclick="selWallet(this,'Yape','985392177')">
+                <span class="wallet-icon">💜</span>
+                <span class="wallet-name">Yape</span>
+              </div>
+              <div class="wallet-btn" onclick="selWallet(this,'Plin','985392177')">
+                <span class="wallet-icon">💚</span>
+                <span class="wallet-name">Plin</span>
+              </div>
+              <div class="wallet-btn" onclick="selWallet(this,'BCP','28503848868010')">
+                <span class="wallet-icon">🏦</span>
+                <span class="wallet-name">BCP</span>
+              </div>
+              <div class="wallet-btn" onclick="selWallet(this,'Tunki','985392177')">
+                <span class="wallet-icon">🟠</span>
+                <span class="wallet-name">Tunki</span>
+              </div>
+              <div class="wallet-btn" onclick="selWallet(this,'Lukita','985392177')">
+                <span class="wallet-icon">🔵</span>
+                <span class="wallet-name">Lukita</span>
+              </div>
+            </div>
+          </div>
+          <!-- Monto -->
+          <div class="mb-3">
+            <label class="form-lbl"><i class="bi bi-tag" style="color:var(--primary)"></i> Monto a cobrar <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+            <div class="inp-wrap">
+              <span class="inp-pre">S/</span>
+              <input type="number" id="inpMonto" class="inp-suf" placeholder="0.00" min="0" step="0.10"/>
+            </div>
+          </div>
+          <!-- Descripción -->
+          <div class="mb-3">
+            <label class="form-lbl"><i class="bi bi-chat-text" style="color:var(--primary)"></i> Descripción <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+            <input type="text" id="inpDesc" class="inp" placeholder="Ej: Compra minimarket..."/>
+          </div>
+          <button type="button" class="btn-accion primary w-100" onclick="generarQR()" style="margin-bottom:0">
+            <i class="bi bi-qr-code-scan" style="font-size:18px"></i> Generar QR
+          </button>
+        </div>
+      </div>
+
+      <!-- QR RESULTADO -->
+      <div id="qrResultado" style="display:none;">
+        <div class="qr-container">
+          <div class="qr-monto" id="qrMontoTxt">S/ 0.00</div>
+          <div class="qr-wallet" id="qrWalletTxt">Yape · 985392177</div>
+          <div class="qr-box" id="qrCanvas"></div>
+          <div class="qr-tel" id="qrTelTxt">📱 985392177 — Steven Junior</div>
+          <div class="btns-accion">
+            <button type="button" class="btn-accion primary" onclick="descargarQR()">
+              <i class="bi bi-download"></i> Descargar
+            </button>
+            <button type="button" class="btn-accion secondary" onclick="compartirQR()">
+              <i class="bi bi-share"></i> Compartir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPTY -->
+      <div id="qrEmpty">
+        <div class="card-box">
+          <div class="qr-empty">
+            <i class="bi bi-qr-code"></i>
+            <p>Selecciona la billetera,<br>ingresa el monto y toca<br><strong style="color:var(--primary)">"Generar QR"</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB TIENDA ── -->
+    <div id="tabTienda" style="display:none;">
+      <div class="tienda-box">
+        <h6><i class="bi bi-shop me-2"></i>Tu tienda online para clientes</h6>
+        <p>Comparte este link o genera un QR. Tus clientes verán tus productos, elegirán y te escribirán por WhatsApp con el pedido listo.</p>
+        <div class="tienda-url" id="tiendaUrl">pedido.html</div>
+        <div class="tienda-btns">
+          <button type="button" class="btn-tienda white" onclick="copiarTienda()">
+            <i class="bi bi-clipboard"></i> Copiar link
+          </button>
+          <button type="button" class="btn-tienda ghost" onclick="window.open('pedido.html','_blank')">
+            <i class="bi bi-box-arrow-up-right"></i> Ver tienda
+          </button>
+        </div>
+      </div>
+
+      <!-- QR DE TIENDA -->
+      <div class="card-box">
+        <div class="card-header-g" style="background:linear-gradient(135deg,#1E1B4B,#4C1D95)">
+          <h5><i class="bi bi-qr-code me-2"></i>QR de tu tienda</h5>
+          <p>El cliente escanea y ve tu catálogo de productos</p>
+        </div>
+        <div class="card-pad">
+          <div style="text-align:center;margin-bottom:16px;">
+            <div class="qr-box" style="display:inline-block" id="qrTiendaCanvas"></div>
+          </div>
+          <div class="btns-accion">
+            <button type="button" class="btn-accion primary" onclick="descargarQRTienda()">
+              <i class="bi bi-download"></i> Descargar QR
+            </button>
+            <button type="button" class="btn-accion green" onclick="compartirQRTienda()">
+              <i class="bi bi-whatsapp"></i> Compartir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB DATOS ── -->
+    <div id="tabDatos" style="display:none;">
+      <div class="card-box">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#FAFAFA,#F5F3FF);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <i class="bi bi-credit-card-fill" style="color:var(--primary);font-size:18px"></i>
+            <span style="font-size:14px;font-weight:700">Datos de pago del negocio</span>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:4px 0 0">Estos datos se muestran a tus clientes al hacer pedidos</p>
+        </div>
+
+        <div class="pago-item">
+          <div class="pago-icono" style="background:#EDE9FE">💜</div>
+          <div class="pago-datos">
+            <div class="pago-nombre">Yape</div>
+            <div class="pago-valor" id="datoYape">985392177</div>
+          </div>
+          <button class="btn-copiar-dato" onclick="copiarDato('datoYape')"><i class="bi bi-clipboard"></i></button>
+        </div>
+
+        <div class="pago-item">
+          <div class="pago-icono" style="background:#DBEAFE">🏦</div>
+          <div class="pago-datos">
+            <div class="pago-nombre">BCP — N° Cuenta</div>
+            <div class="pago-valor" id="datoBCP">28503848868010</div>
+          </div>
+          <button class="btn-copiar-dato" onclick="copiarDato('datoBCP')"><i class="bi bi-clipboard"></i></button>
+        </div>
+
+        <div class="pago-item">
+          <div class="pago-icono" style="background:#D1FAE5">💳</div>
+          <div class="pago-datos">
+            <div class="pago-nombre">BCP — CCI</div>
+            <div class="pago-valor" id="datoCCI">00228510384886801058</div>
+          </div>
+          <button class="btn-copiar-dato" onclick="copiarDato('datoCCI')"><i class="bi bi-clipboard"></i></button>
+        </div>
+
+        <div class="pago-item">
+          <div class="pago-icono" style="background:#FEF3C7">👤</div>
+          <div class="pago-datos">
+            <div class="pago-nombre">Titular</div>
+            <div class="pago-valor" id="datoTitular">Steven Junior Huillca Cusi</div>
+          </div>
+          <button class="btn-copiar-dato" onclick="copiarDato('datoTitular')"><i class="bi bi-clipboard"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="ventas.html" class="nav-item"><i class="bi bi-plus-circle"></i>Venta</a>
+    <a href="productos.html" class="nav-item"><i class="bi bi-bag"></i>Productos</a>
+    <a href="reportes.html" class="nav-item"><i class="bi bi-bar-chart"></i>Reportes</a>
+    <a href="qr.html" class="nav-item active"><i class="bi bi-qr-code-scan"></i>QR</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+  <script>
+    var walletActual = { nombre:'Yape', tel:'985392177' };
+    var qrCobro = null;
+    var qrTienda = null;
+
+    (function(){
+      var url = window.location.origin + window.location.pathname.replace('qr.html','') + 'pedido.html';
+      document.getElementById('tiendaUrl').textContent = url;
+      generarQRTienda(url);
+    })();
+
+    /* TABS */
+    function setTab(el, tab){
+      document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+      el.classList.add('active');
+      document.getElementById('tabCobro').style.display  = tab==='cobro'  ? 'block':'none';
+      document.getElementById('tabTienda').style.display = tab==='tienda' ? 'block':'none';
+      document.getElementById('tabDatos').style.display  = tab==='datos'  ? 'block':'none';
+    }
+
+    /* WALLET */
+    function selWallet(el, nombre, tel){
+      document.querySelectorAll('.wallet-btn').forEach(function(b){b.classList.remove('active');});
+      el.classList.add('active');
+      walletActual = { nombre:nombre, tel:tel };
+    }
+
+    /* GENERAR QR COBRO */
+    function generarQR(){
+      var monto = parseFloat(document.getElementById('inpMonto').value)||0;
+      var desc  = document.getElementById('inpDesc').value.trim();
+      var tel   = walletActual.tel;
+      var wallet= walletActual.nombre;
+
+      var contenido = wallet+'\nTel: '+tel+'\nMonto: S/ '+monto.toFixed(2)+(desc?'\nRef: '+desc:'');
+
+      document.getElementById('qrEmpty').style.display     = 'none';
+      document.getElementById('qrResultado').style.display = 'block';
+      document.getElementById('qrMontoTxt').textContent    = 'S/ '+monto.toFixed(2);
+      document.getElementById('qrWalletTxt').textContent   = wallet+' · '+tel;
+      document.getElementById('qrTelTxt').textContent      = '📱 '+tel+' — Steven Junior';
+
+      var cont = document.getElementById('qrCanvas');
+      cont.innerHTML = '';
+      qrCobro = new QRCode(cont,{
+        text: contenido, width:200, height:200,
+        colorDark:'#1E1B4B', colorLight:'#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    /* GENERAR QR TIENDA */
+    function generarQRTienda(url){
+      var cont = document.getElementById('qrTiendaCanvas');
+      cont.innerHTML = '';
+      qrTienda = new QRCode(cont,{
+        text: url, width:200, height:200,
+        colorDark:'#1E1B4B', colorLight:'#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    /* DESCARGAR */
+    function descargarQR(){
+      var canvas = document.querySelector('#qrCanvas canvas');
+      if(!canvas){ alert('Primero genera el QR'); return; }
+      var a = document.createElement('a');
+      a.download = 'qr-cobro-'+walletActual.nombre+'.png';
+      a.href = canvas.toDataURL();
+      a.click();
+    }
+
+    function descargarQRTienda(){
+      var canvas = document.querySelector('#qrTiendaCanvas canvas');
+      if(!canvas){ alert('QR no disponible'); return; }
+      var a = document.createElement('a');
+      a.download = 'qr-tienda.png';
+      a.href = canvas.toDataURL();
+      a.click();
+    }
+
+    /* COMPARTIR */
+    function compartirQR(){
+      if(navigator.share){
+        navigator.share({ title:'QR de cobro — Mi Negocio Digital', text:'Escanea para pagarme por '+walletActual.nombre, url: window.location.href });
+      } else {
+        Swal.fire({icon:'info',title:'Compartir',text:'Descarga el QR y compártelo por WhatsApp.',confirmButtonColor:'#6C3FC5',customClass:{popup:'rounded-4'}});
+      }
+    }
+
+    function compartirQRTienda(){
+      var url = document.getElementById('tiendaUrl').textContent;
+      if(navigator.share){
+        navigator.share({ title:'Mi Tienda Online', text:'Visita mi tienda y haz tu pedido 🛒', url: url });
+      } else {
+        var msg = encodeURIComponent('🛒 Visita mi tienda online y haz tu pedido:\n'+url);
+        window.open('https://wa.me/?text='+msg,'_blank');
+      }
+    }
+
+    /* COPIAR */
+    function copiarTienda(){
+      var url = document.getElementById('tiendaUrl').textContent;
+      navigator.clipboard.writeText(url).then(function(){
+        Swal.fire({icon:'success',title:'¡Copiado!',text:'Link de tienda copiado.',timer:1500,showConfirmButton:false,customClass:{popup:'rounded-4'}});
+      });
+    }
+
+    function copiarDato(id){
+      var txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(function(){
+        Swal.fire({icon:'success',title:'¡Copiado!',text:txt,timer:1200,showConfirmButton:false,customClass:{popup:'rounded-4'}});
+      });
+    }
+  </script>
+</body>
+</html>

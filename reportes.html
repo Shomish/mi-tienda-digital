@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reportes · Mi Negocio Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <style>
+    :root{--primary:#6C3FC5;--primary-light:#8B5CF6;--green:#10B981;--yellow:#F59E0B;--red:#EF4444;--blue:#3B82F6;--bg:#F5F3FF;--text:#1E1B4B;--muted:#6B7280;--border:#E5E7EB;--radius:18px;--shadow:0 4px 24px rgba(108,63,197,0.10);}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px;}
+
+    .navbar-custom{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:14px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(108,63,197,0.3);display:flex;justify-content:space-between;align-items:center;}
+    .navbar-brand-custom{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .brand-icon{width:42px;height:42px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .brand-text strong{color:white;font-size:16px;font-weight:700;display:block;}
+    .brand-text span{color:rgba(255,255,255,0.8);font-size:11px;}
+    .btn-nav{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;border-radius:10px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;}
+    .btn-nav:hover{background:rgba(255,255,255,0.25);color:white;}
+    .btn-nav.active{background:rgba(255,255,255,0.3);font-weight:600;}
+
+    .hero{position:relative;height:200px;overflow:hidden;}
+    .hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,130,246,0.5) 0%,rgba(30,27,75,0.88) 100%);}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 28px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:white;margin-bottom:8px;width:fit-content;backdrop-filter:blur(4px);}
+    .hero-title{font-size:24px;font-weight:800;color:white;}
+    .hero-sub{font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px;}
+
+    .main{padding:0 16px;margin-top:-24px;position:relative;z-index:10;}
+    .card-box{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+    .card-pad{padding:18px;}
+
+    /* FILTROS */
+    .filtros-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+    .filtros-row::-webkit-scrollbar{display:none;}
+    .filtro-btn{background:white;border:2px solid var(--border);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all 0.2s;font-family:'Poppins',sans-serif;flex-shrink:0;}
+    .filtro-btn:hover{border-color:var(--primary);color:var(--primary);}
+    .filtro-btn.active{background:var(--primary);border-color:var(--primary);color:white;}
+
+    /* KPI GRID */
+    .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+    .kpi-card{background:white;border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+    .kpi-card::after{content:'';position:absolute;top:-16px;right:-16px;width:64px;height:64px;border-radius:50%;opacity:.08;}
+    .kpi-card.k1::after{background:var(--primary);}
+    .kpi-card.k2::after{background:var(--green);}
+    .kpi-card.k3::after{background:var(--yellow);}
+    .kpi-card.k4::after{background:var(--blue);}
+    .kpi-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px;}
+    .kpi-val{font-size:20px;font-weight:800;}
+    .kpi-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+    .kpi-trend{font-size:10px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:3px;}
+
+    /* CHART */
+    .chart-wrap{padding:16px;position:relative;height:220px;}
+
+    /* TOP PRODUCTOS */
+    .top-row{padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f9f9f9;}
+    .top-row:last-child{border-bottom:none;}
+    .top-rank{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+    .top-info{flex:1;min-width:0;}
+    .top-nombre{font-size:13px;font-weight:600;}
+    .top-bar-wrap{height:4px;background:#F3F4F6;border-radius:4px;margin-top:5px;overflow:hidden;}
+    .top-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--primary-light));transition:width 0.6s ease;}
+    .top-monto{font-size:13px;font-weight:700;color:var(--primary);flex-shrink:0;}
+
+    /* MÉTODOS PAGO */
+    .mp-row{padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #f9f9f9;}
+    .mp-row:last-child{border-bottom:none;}
+    .mp-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+    .mp-info{flex:1;}
+    .mp-nombre{font-size:13px;font-weight:600;}
+    .mp-bar-wrap{height:6px;background:#F3F4F6;border-radius:4px;margin-top:5px;overflow:hidden;}
+    .mp-bar{height:100%;border-radius:4px;transition:width 0.6s ease;}
+    .mp-pct{font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;}
+
+    /* TABLA */
+    .tabla-wrap{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th{background:#F5F3FF;color:var(--text);font-weight:700;padding:10px 14px;text-align:left;white-space:nowrap;}
+    td{padding:10px 14px;border-bottom:1px solid #f9f9f9;color:var(--text);}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:#FAFAFA;}
+
+    .empty-state{padding:32px 20px;text-align:center;color:var(--muted);}
+    .empty-state i{font-size:44px;opacity:.2;display:block;margin-bottom:10px;}
+
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:1000;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;padding:4px 10px;}
+    .nav-item i{font-size:20px;}
+    .nav-item.active{color:var(--primary);}
+
+    @media(min-width:768px){
+      .main{max-width:900px;margin-left:auto;margin-right:auto;padding:0 24px;margin-top:-24px;}
+      .bottom-nav{display:none;}
+      .navbar-custom{padding:14px 40px;}
+      .kpi-grid{grid-template-columns:repeat(4,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar-custom">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon">🛒</div>
+      <div class="brand-text">
+        <strong>Mi Negocio Digital</strong>
+        <span>Minimarket</span>
+      </div>
+    </a>
+    <div class="d-none d-md-flex" style="gap:8px">
+      <a href="index.html" class="btn-nav"><i class="bi bi-house"></i> Inicio</a>
+      <a href="ventas.html" class="btn-nav"><i class="bi bi-plus-circle"></i> Ventas</a>
+      <a href="productos.html" class="btn-nav"><i class="bi bi-bag"></i> Productos</a>
+      <a href="reportes.html" class="btn-nav active"><i class="bi bi-bar-chart"></i> Reportes</a>
+      <a href="qr.html" class="btn-nav"><i class="bi bi-qr-code"></i> QR</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1531065208531-4036c0dba3ca?w=1200&q=80" alt="Vista Cusco"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">📊 Análisis de ventas</div>
+      <div class="hero-title">Reportes</div>
+      <div class="hero-sub">Visualiza el rendimiento de tu negocio</div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- FILTROS -->
+    <div style="padding:14px 0 10px;">
+      <div class="filtros-row" id="filtrosRow">
+        <button class="filtro-btn active" onclick="setFiltro(this,'hoy')">Hoy</button>
+        <button class="filtro-btn" onclick="setFiltro(this,'semana')">Esta semana</button>
+        <button class="filtro-btn" onclick="setFiltro(this,'mes')">Este mes</button>
+        <button class="filtro-btn" onclick="setFiltro(this,'todo')">Todo</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card k1">
+        <div class="kpi-icon" style="background:#EDE9FE"><i class="bi bi-bag-check-fill" style="color:var(--primary)"></i></div>
+        <div class="kpi-val" id="kpiVentas">0</div>
+        <div class="kpi-lbl">Ventas</div>
+      </div>
+      <div class="kpi-card k2">
+        <div class="kpi-icon" style="background:#D1FAE5"><i class="bi bi-cash-stack" style="color:var(--green)"></i></div>
+        <div class="kpi-val" id="kpiIngresos">S/ 0</div>
+        <div class="kpi-lbl">Ingresos</div>
+      </div>
+      <div class="kpi-card k3">
+        <div class="kpi-icon" style="background:#FEF3C7"><i class="bi bi-calculator" style="color:var(--yellow)"></i></div>
+        <div class="kpi-val" id="kpiPromedio">S/ 0</div>
+        <div class="kpi-lbl">Ticket promedio</div>
+      </div>
+      <div class="kpi-card k4">
+        <div class="kpi-icon" style="background:#DBEAFE"><i class="bi bi-phone-fill" style="color:var(--blue)"></i></div>
+        <div class="kpi-val" id="kpiDigital">0%</div>
+        <div class="kpi-lbl">Pagos digitales</div>
+      </div>
+    </div>
+
+    <!-- GRÁFICO VENTAS -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;">
+        <i class="bi bi-graph-up-arrow" style="color:var(--primary);font-size:18px"></i>
+        <span style="font-size:14px;font-weight:700">Ingresos por hora</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chartVentas"></canvas>
+      </div>
+    </div>
+
+    <!-- MÉTODOS DE PAGO -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;">
+        <i class="bi bi-pie-chart-fill" style="color:var(--primary);font-size:18px"></i>
+        <span style="font-size:14px;font-weight:700">Métodos de pago</span>
+      </div>
+      <div id="metodosChart"></div>
+    </div>
+
+    <!-- TOP PRODUCTOS -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;">
+        <i class="bi bi-trophy-fill" style="color:var(--yellow);font-size:18px"></i>
+        <span style="font-size:14px;font-weight:700">Top productos</span>
+      </div>
+      <div id="topProductos"></div>
+    </div>
+
+    <!-- TABLA DETALLE -->
+    <div class="card-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <i class="bi bi-table" style="color:var(--primary);font-size:18px"></i>
+          <span style="font-size:14px;font-weight:700">Detalle de ventas</span>
+        </div>
+        <button onclick="exportarCSV()" style="font-size:11px;color:var(--primary);background:none;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;">
+          <i class="bi bi-download"></i> Exportar
+        </button>
+      </div>
+      <div class="tabla-wrap">
+        <table id="tablaVentas">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Pago</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="bi bi-house-fill"></i>Inicio</a>
+    <a href="ventas.html" class="nav-item"><i class="bi bi-plus-circle"></i>Venta</a>
+    <a href="productos.html" class="nav-item"><i class="bi bi-bag"></i>Productos</a>
+    <a href="reportes.html" class="nav-item active"><i class="bi bi-bar-chart-fill"></i>Reportes</a>
+    <a href="qr.html" class="nav-item"><i class="bi bi-qr-code-scan"></i>QR</a>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script>
+    var filtroActual = 'hoy';
+    var chartInstance = null;
+    var mpColors = {Yape:'#8B5CF6',Plin:'#10B981',QR:'#3B82F6',Efectivo:'#6B7280',Tunki:'#F59E0B',Otro:'#EF4444'};
+    var mpIcons  = {Yape:'💜',Plin:'💚',QR:'📱',Efectivo:'💵',Tunki:'🟠',Otro:'💳'};
+    var rankColors = ['#F59E0B','#6B7280','#CD7F32','#6C3FC5','#10B981'];
+
+    function setFiltro(el, filtro){
+      document.querySelectorAll('.filtro-btn').forEach(function(b){b.classList.remove('active');});
+      el.classList.add('active');
+      filtroActual = filtro;
+      renderReportes();
+    }
+
+    function filtrarVentas(){
+      var todas = obtenerVentas();
+      var ahora = new Date();
+      return todas.filter(function(v){
+        var f = new Date(v.fecha);
+        if(filtroActual==='hoy')    return f.toDateString()===ahora.toDateString();
+        if(filtroActual==='semana'){
+          var ini = new Date(ahora); ini.setDate(ahora.getDate()-7);
+          return f>=ini;
+        }
+        if(filtroActual==='mes'){
+          return f.getMonth()===ahora.getMonth() && f.getFullYear()===ahora.getFullYear();
+        }
+        return true;
+      });
+    }
+
+    function renderReportes(){
+      var ventas = filtrarVentas();
+      var total  = ventas.reduce(function(s,v){return s+v.total;},0);
+      var digitales = ventas.filter(function(v){return v.metodoPago!=='Efectivo';}).length;
+
+      document.getElementById('kpiVentas').textContent   = ventas.length;
+      document.getElementById('kpiIngresos').textContent = 'S/ '+total.toFixed(2);
+      document.getElementById('kpiPromedio').textContent = ventas.length ? 'S/ '+(total/ventas.length).toFixed(2) : 'S/ 0';
+      document.getElementById('kpiDigital').textContent  = ventas.length ? Math.round(digitales/ventas.length*100)+'%' : '0%';
+
+      renderChart(ventas);
+      renderMetodos(ventas);
+      renderTop(ventas);
+      renderTabla(ventas);
+    }
+
+    function renderChart(ventas){
+      var horas = Array.from({length:24},function(_,i){return i;});
+      var datos = horas.map(function(h){
+        return ventas.filter(function(v){return new Date(v.fecha).getHours()===h;})
+                     .reduce(function(s,v){return s+v.total;},0);
+      });
+      var labels = horas.map(function(h){return h+':00';});
+
+      if(chartInstance) chartInstance.destroy();
+      var ctx = document.getElementById('chartVentas').getContext('2d');
+      chartInstance = new Chart(ctx,{
+        type:'bar',
+        data:{
+          labels:labels,
+          datasets:[{
+            label:'Ingresos S/',
+            data:datos,
+            backgroundColor:'rgba(108,63,197,0.15)',
+            borderColor:'rgba(108,63,197,0.8)',
+            borderWidth:2,
+            borderRadius:6,
+            hoverBackgroundColor:'rgba(108,63,197,0.35)'
+          }]
+        },
+        options:{
+          responsive:true,maintainAspectRatio:false,
+          plugins:{legend:{display:false}},
+          scales:{
+            x:{grid:{display:false},ticks:{font:{size:9},maxTicksLimit:8}},
+            y:{grid:{color:'#F3F4F6'},ticks:{font:{size:10},callback:function(v){return 'S/'+v;}}}
+          }
+        }
+      });
+    }
+
+    function renderMetodos(ventas){
+      var cont = document.getElementById('metodosChart');
+      if(ventas.length===0){
+        cont.innerHTML='<div class="empty-state"><i class="bi bi-pie-chart"></i><p>Sin datos aún</p></div>';
+        return;
+      }
+      var mp = {};
+      ventas.forEach(function(v){ mp[v.metodoPago]=(mp[v.metodoPago]||0)+1; });
+      var total = ventas.length;
+      cont.innerHTML = Object.keys(mp).map(function(k){
+        var pct = Math.round(mp[k]/total*100);
+        var col = mpColors[k]||'#6B7280';
+        return (
+          '<div class="mp-row">'+
+            '<div class="mp-icon" style="background:'+col+'22">'+mpIcons[k]+'</div>'+
+            '<div class="mp-info">'+
+              '<div class="mp-nombre">'+k+' <span style="font-size:11px;color:var(--muted)">'+mp[k]+' ventas</span></div>'+
+              '<div class="mp-bar-wrap"><div class="mp-bar" style="width:'+pct+'%;background:'+col+'"></div></div>'+
+            '</div>'+
+            '<div class="mp-pct">'+pct+'%</div>'+
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderTop(ventas){
+      var cont = document.getElementById('topProductos');
+      if(ventas.length===0){
+        cont.innerHTML='<div class="empty-state"><i class="bi bi-trophy"></i><p>Sin datos aún</p></div>';
+        return;
+      }
+      var prods = {};
+      ventas.forEach(function(v){ prods[v.producto]=(prods[v.producto]||0)+v.total; });
+      var sorted = Object.keys(prods).sort(function(a,b){return prods[b]-prods[a];}).slice(0,5);
+      var max = prods[sorted[0]]||1;
+      var medals = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+      cont.innerHTML = sorted.map(function(p,i){
+        var pct = Math.round(prods[p]/max*100);
+        return (
+          '<div class="top-row">'+
+            '<div class="top-rank" style="background:'+rankColors[i]+'22;color:'+rankColors[i]+'">'+medals[i]+'</div>'+
+            '<div class="top-info">'+
+              '<div class="top-nombre">'+p+'</div>'+
+              '<div class="top-bar-wrap"><div class="top-bar" style="width:'+pct+'%"></div></div>'+
+            '</div>'+
+            '<div class="top-monto">S/ '+prods[p].toFixed(2)+'</div>'+
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderTabla(ventas){
+      var tbody = document.getElementById('tablaBody');
+      if(ventas.length===0){
+        tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Sin ventas en este período</td></tr>';
+        return;
+      }
+      tbody.innerHTML = ventas.slice().reverse().map(function(v){
+        var hora = new Date(v.fecha).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+        var col  = mpColors[v.metodoPago]||'#6B7280';
+        return (
+          '<tr>'+
+            '<td>'+hora+'</td>'+
+            '<td style="font-weight:600">'+v.producto+'</td>'+
+            '<td>'+v.cantidad+'</td>'+
+            '<td><span style="background:'+col+'22;color:'+col+';font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px">'+v.metodoPago+'</span></td>'+
+            '<td style="font-weight:700;color:var(--primary)">S/ '+v.total.toFixed(2)+'</td>'+
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function exportarCSV(){
+      var ventas = filtrarVentas();
+      if(ventas.length===0){ alert('No hay ventas para exportar'); return; }
+      var csv = 'Fecha,Hora,Producto,Cantidad,Precio,Total,Método,Cliente\n';
+      ventas.forEach(function(v){
+        var d = new Date(v.fecha);
+        csv += d.toLocaleDateString('es-PE')+','+d.toLocaleTimeString('es-PE')+','+v.producto+','+v.cantidad+','+v.precio+','+v.total+','+v.metodoPago+','+v.cliente+'\n';
+      });
+      var blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      var url  = URL.createObjectURL(blob);
+      var a    = document.createElement('a');
+      a.href=url; a.download='ventas_minegocio.csv'; a.click();
+    }
+
+    renderReportes();
+  </script>
+</body>
+</html>
